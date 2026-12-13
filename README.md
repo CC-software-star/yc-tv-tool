@@ -2,7 +2,7 @@
 
 安卓手机端的电视 / 盒子桌面安装助手：手机和电视连同一个 Wi-Fi，用无线 ADB 连接电视，一键装好 Aerial、HaloTV 等第三方 TV 桌面，并设为主屏。
 
-**[⬇ 下载最新安装包](../../releases/latest)** ｜ 当前版本 `v1.2.1`（`YCTvTool-v1.2.1.apk`，6.64 MB）
+**[⬇ 下载最新安装包](../../releases/latest)** ｜ 当前版本 `v1.2.2`（`YCTvTool-v1.2.2.apk`，6.64 MB）
 
 ## 软件介绍
 
@@ -45,7 +45,7 @@
 
 ## 安装与使用
 
-1. 手机安装 `YCTvTool-v1.2.1.apk`（允许安装未知来源应用）。
+1. 手机安装 `YCTvTool-v1.2.2.apk`（允许安装未知来源应用）。
 2. 电视打开开发者选项里的 **ADB 调试**（部分品牌叫「网络调试」「USB 调试」），记下电视的 IP。
 3. 手机与电视连接**同一个 Wi-Fi**，在「设备」页扫描或直接输入 IP 连接。
 4. 电视弹出授权框时点「允许」，电脑端（电视端）会记住这台手机。
@@ -57,4 +57,4 @@
 - 依赖电视已开启 ADB 调试；未开启时工具会给出对应品牌的开启路径提示。
 - 本项目为安卓原生实现（Java + 自写 ADB 协议客户端），非网页套壳。
 ## 国内下载源
-在线更新时会优先尝试 `update.json` 里的 `mirrors` 直链（七牛云 `tpzl3me7b.hn-bkt.clouddn.com`），失败才回落 GitHub 原链与 ghfast / ghproxy 加速站；换源只需改 `update.json`，不用重打安装包。
+检查更新优先读腾讯 COS 上的 `update.json`（`cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com`），读不到才回落 GitHub；安装包优先从 COS 直链下载，GitHub 原链与 ghfast / ghproxy 兜底。改版本信息只改 `update.json`，不用重打安装包。

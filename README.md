@@ -89,4 +89,4 @@
 
 当前直链：`https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/YCTvTool-v1.4.3.zip`
 
-SHA-256：`53390f3516294b9b49f12f5a54069836f416d0d474f778b106a4b3face24c66f`
+SHA-256：`82e751abeb993aed44096a0fc6487849ed31073eb9cbd1358fe0ec2d527ed4bc`

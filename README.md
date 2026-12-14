@@ -41,11 +41,35 @@
 
 **通道体检**：查调试通道、安装通道、备份目录是否都通，出问题会告诉你先查哪一步。
 
+**授权诊断**：电视老是要授权的时候点它——把电视里存着的调试授权名单读出来，和本机指纹逐个比对，直接给结论：是当时没勾「一律允许使用这台计算机进行调试」，还是这台电视的固件压根不认这份名单。结论连同本机指纹一起写进运行日志。
+
 ## 界面
 
 一屏到底，没有二级菜单：上面是运行日志（右上角那颗「● 正式版 | V x.y.z」就是检查更新入口），中间是连接卡，下面是六个功能磁贴 + 一条「APK（软件）安装至电视」。
 
-![首页](screenshots/39-1.9.0-端口自动试连成功.png)
+![首页](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-home.png)
+
+## 五套皮肤，点了就换
+
+说明页顶部一排色块，点一下立刻生效，下次打开还是这套。
+
+![皮肤选择面板](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-skins-panel.jpg)
+
+- **黑白一点红**（默认）：白底黑字，只有关键状态是一点红，最正式的一套。
+- **莫兰迪灰调**：低饱和灰绿，光线下不刺眼。
+- **极简黑白**：纯黑白，没有第二个颜色。
+- **黑白反色**：黑底白字，晚上看不晃眼。
+- **莫兰迪燕麦**：暖米色，像纸。
+
+![黑白一点红](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-skin-red.jpg)
+
+![莫兰迪灰调](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-skin-morandi.jpg)
+
+![极简黑白](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-skin-mono.jpg)
+
+![黑白反色](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-skin-dark.jpg)
+
+![莫兰迪燕麦](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-skin-oat.jpg)
 
 ## 它不会做什么
 
@@ -58,15 +82,23 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.1.0.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.1.0.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.1.0.apk`](releases/latest/download/YC-TV-2.1.0.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.2.4.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.2.4.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.2.4.apk`](releases/latest/download/YC-TV-2.2.4.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
+- 宣传片：[2.2.4-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-intro.mp4)（1080×1920，38 秒）
 
-![检查更新](screenshots/42-1.9.3-双源检查更新.png)
+
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.2.4**（versionCode 66）
+
+- 五套皮肤：黑白一点红（默认）、莫兰迪灰调、极简黑白、黑白反色、莫兰迪燕麦，说明页顶部色块切换，即时生效并记住选择。
+- 连接卡新增「授权诊断」：读电视里的 `adb_keys` 与本机指纹比对，直接给结论。
+- 修掉连上电视后首页偶发整页空白（只剩标题和「已连接」）。
+- 连接失败的排查提示不再弹窗，四步检查写进运行日志。
 
 **2.1.0**（versionCode 61）
 

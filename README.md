@@ -23,9 +23,7 @@
 
 **扫描连接**：地址可以留空，直接点「连接」——先扫局域网，再从 5555 试到 5560，通了就握手上。电视第一次会弹「允许 USB 调试吗？」，点允许并勾「一律允许」，以后不再问。
 
-**自动接回**：连过的那台会被记住。重开 App 或从后台切回来，它自己接回上次那台；电视待机把连接掐了也一样。握手失败**一次**就交回手动——日志写「自动接回没成，点一下「连接」手动来」，不会在那儿反复重试。
-
-![自动接回](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.1.0-05-reconnect.png)
+**连接由你点，不偷偷连**：从 2.2.5 起，关掉程序再打开不会自己连电视了。上次连过的 IP 会留在输入框里，你点一下「连接」才建链。从后台切回来也不自己敲电视；电视中途把连接掐了，日志只写一行「电视把连接掐了，点「连接」重新连」，状态复位成未连接，等你自己点。
 
 **清理预装**：按机型列出这台电视上真实存在的项，勾哪个禁哪个；匹配不到机型就按包名语义判断（广告、统计、商店推荐各自特征很稳），任何品牌的 Android TV 都能扫。
 
@@ -82,16 +80,19 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.2.4.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.2.4.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.2.4.apk`](releases/latest/download/YC-TV-2.2.4.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.2.5.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.2.5.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.2.5.apk`](releases/latest/download/YC-TV-2.2.5.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.2.4-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-intro.mp4)（1080×1920，38 秒）
-
-
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.2.5**（versionCode 67）
+
+- 去掉所有自动连接：关掉程序重新打开、从后台切回前台，都不再自己连电视，一律由用户点「连接」。
+- 电视把连接掐断时只把状态复位成「未连接」并在日志提示一句，不再自动重试。
 
 **2.2.4**（versionCode 66）
 

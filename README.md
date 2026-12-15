@@ -80,14 +80,31 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.2.5.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.2.5.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.2.5.apk`](releases/latest/download/YC-TV-2.2.5.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.2.11.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.2.11.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.2.11.apk`](releases/latest/download/YC-TV-2.2.11.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.2.4-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-intro.mp4)（1080×1920，38 秒）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.2.11**（versionCode 73）
+
+- 云端应用库每行都能看出「电视上装没装、是哪个版本」：未装 → 「安装」，版本落后 → 「升级」，已是最新 → 「重装」，已装的行多一颗红色「卸载」。
+- 卸载前弹一次确认：写明包名、电视上当前版本、会清掉登录状态和缓存，只动这一个包。
+- 按下去按钮就地变成「安装中…／升级中…／重装中…」并变灰不可再点，卸载先收起，结束自动恢复。
+- 同一个仓库的两个分支（官方版 / 老系统版）拆成两行、按包名分别判断，互不影响。
+
+**2.2.7 — 2.2.9**（versionCode 69 — 71）
+
+- 修掉「点安装后一直停在开始下载…」：下载中途加 10 秒测速，低于 80 KB/s 判这条路不行，立刻换镜像；APK 下载的读超时从 90 秒收到 20 秒。
+- 下载走哪条路写在界面上：「正在下（直连 GitHub）…」→「这条下不动（只有 6 KB/s），换个源…」→「正在下（镜像 1/3）…」。原来只有抛异常才换源，慢速直连会一直挂着不动。
+- 实机实测：13.5 MB 的包从 6 分钟 0% 变成约 1 分钟装完落地。
+
+**2.2.6**（versionCode 68）
+
+- 云端库改成按包名分行，能核对电视上已装的版本、给出升级/重装、并支持卸载。
 
 **2.2.5**（versionCode 67）
 

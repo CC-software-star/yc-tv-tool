@@ -83,7 +83,7 @@
 - 国内直链（推荐）：[`YC-TV-2.2.11.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.2.11.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
 - GitHub：[`YC-TV-2.2.11.apk`](releases/latest/download/YC-TV-2.2.11.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
-- 宣传片：[2.2.4-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.4-intro.mp4)（1080×1920，38 秒）
+- 宣传片：[2.2.11-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.11-intro.mp4)（1080×1920，39 秒，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 

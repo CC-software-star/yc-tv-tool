@@ -82,14 +82,19 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.0.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.0.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.3.0.apk`](releases/latest/download/YC-TV-2.3.0.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.1.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.1.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.3.1.apk`](releases/latest/download/YC-TV-2.3.1.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.2.11-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.11-intro.mp4)（1080×1920，39 秒，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.1**（versionCode 75）
+
+- 修掉 App 内检查更新后下载新版报「更新包不能用：HTTP 403」：腾讯云 COS 默认域名禁止直接分发 apk，现在清单里多给一条 `.apk.zip` 国内直链，App 下到后自动解出里面的 apk 再校验安装；这条不通再退回 GitHub 的原始 apk。
+- 升级到 2.3.1 后自动清掉本机「上次连过的电视」记录（IP、端口、自定义更新源），地址栏是空的，和全新安装一样，自己点「连接」或「自动查找」开始；之后连过的 IP 照常只留在自己手机上。
 
 **2.3.0**（versionCode 74）
 

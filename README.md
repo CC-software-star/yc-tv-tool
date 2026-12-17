@@ -82,14 +82,19 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.7.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.7.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.3.7.apk`](releases/latest/download/YC-TV-2.3.7.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.8.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.8.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.3.8.apk`](releases/latest/download/YC-TV-2.3.8.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.3.5-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.3.5-intro.mp4)（1080×1920，63 秒，三套可安装桌面 + 主要功能，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.8**（versionCode 82）
+
+- 支持直接填「IP:端口」（如 Android 11+ 无线调试的随机端口），只连指定端口；只填 IP 仍自动从 5555 试到 5560；带端口地址连上后会被记住。
+- 端口/地址格式不对时给出明确提示。
 
 **2.3.7**（versionCode 81）
 

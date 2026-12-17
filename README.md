@@ -82,8 +82,8 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.2.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.2.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.3.2.apk`](releases/latest/download/YC-TV-2.3.2.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.3.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.3.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.3.3.apk`](releases/latest/download/YC-TV-2.3.3.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.2.11-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.11-intro.mp4)（1080×1920，39 秒，带中文解说和 BGM，可直接发抖音）
 
@@ -91,6 +91,9 @@
 
 ## 变更记录
 
+**2.3.3**（versionCode 77）
+
+- 首页运行日志卡右下角加上「♪ 抖音：YC-TV桌面工具」水印，后面一颗状态灯跟着连接状态走：已连接变绿、连接中变橙、未连接是灰点（断线、主动断开都会同步熄灭）。
 **2.3.2**（versionCode 76）
 
 - 「云端软件安装」卡右上角新增「刷新」和查询状态：`查询中…` / `HH:mm 已更新` / `N 个没查到`，跟「安装 TV 桌面」页的「刷新」一个用法。

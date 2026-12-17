@@ -82,14 +82,20 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.3.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.3.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.3.3.apk`](releases/latest/download/YC-TV-2.3.3.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.4.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.4.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.3.4.apk`](releases/latest/download/YC-TV-2.3.4.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.2.11-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.11-intro.mp4)（1080×1920，39 秒，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.4**（versionCode 78）
+
+- 运行日志弹窗改版成「标签徽章风」：顶部 4 个带数量的筛选胶囊（全部 / 成功 / 行动 / 信息），每行是彩色小标签（成功 / 行动 / 提示 / 信息）+ 正文 + 时间，整张圆角卡片平铺，可筛选、可清空。
+- 原来系统默认样式的弹窗全部统一成新风格（传输通道体检、卸载确认、净化确认、安装/更新桌面、设为默认桌面、还原确认、复查结果、报告、删除备份等 17 处）：圆角卡片 + 标题主题色竖条 + 大标题 + 可滚动正文 + 实心主按钮 / 浅底次按钮 / 文字按钮。
+- 以上全部适配 5 套皮肤（黑白一点红 / 莫兰迪灰调 / 极简黑白 / 黑白反色 / 莫兰迪燕麦），换皮肤自动换色。
 
 **2.3.3**（versionCode 77）
 

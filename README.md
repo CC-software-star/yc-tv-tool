@@ -82,14 +82,20 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.1.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.1.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.3.1.apk`](releases/latest/download/YC-TV-2.3.1.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.2.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.2.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.3.2.apk`](releases/latest/download/YC-TV-2.3.2.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.2.11-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.11-intro.mp4)（1080×1920，39 秒，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.2**（versionCode 76）
+
+- 「云端软件安装」卡右上角新增「刷新」和查询状态：`查询中…` / `HH:mm 已更新` / `N 个没查到`，跟「安装 TV 桌面」页的「刷新」一个用法。
+- 查不到的行会写明原因（网络或仓库不通 / 云端最新版没有 apk），并提示点「刷新」重试；点一下「刷新」就地重查版本并重新核对电视上的已装版本，不用退出重进。
+- 全部没查到的时候，总评那行显示「没查到 · 点「刷新」重试」。
 
 **2.3.1**（versionCode 75）
 

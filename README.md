@@ -82,14 +82,20 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.5.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.5.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.3.5.apk`](releases/latest/download/YC-TV-2.3.5.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.6.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.6.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.3.6.apk`](releases/latest/download/YC-TV-2.3.6.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.3.5-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.3.5-intro.mp4)（1080×1920，63 秒，三套可安装桌面 + 主要功能，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.6**（versionCode 80）
+
+- 修复部分电视（Android 7.x 等）第一次连接时不在屏幕上弹「允许调试」授权框、直接连不上的问题：发给电视的 ADB 公钥长度字段写成了字节数 256，正确值是 64（32 位字数），格式与电脑 adb 的 `adbkey.pub` 一致；写错时电视的授权弹窗解析公钥失败，不弹框并直接断开连接。
+- 兼容「用户点允许后再发一次 token 要求签名」的机型，不再误报「电视拒绝了本机密钥」。
+- 连接被电视直接关闭时给出更明确的处理提示。
 
 **2.3.5**（versionCode 79）
 

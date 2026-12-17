@@ -33,7 +33,7 @@
 
 **装 TV 桌面**：内置三套桌面，也能装 Aerial / HaloTV 并设为主屏；「桌面管理」随时看当前桌面和守护状态。
 
-**装软件到电视**：本地选手机里的 `.apk` 直接推给电视装；云端应用库从公开仓库拉最新版，进页面就自动列出每个应用的最新版本和大小，点「安装」直接下载装机。从 2.3.0 起大包走多路并行推送，装不上会依次降级三条通道（`pm install` → 临时放开安装校验重试 → 拉起电视安装器）。
+**装软件到电视**：本地选手机里的 `.apk` 直接推给电视装；云端应用库从公开仓库拉最新版，进页面就自动列出每个应用的最新版本和大小，点「安装」直接下载装机。从 2.3.0 起大包走多路并行推送，装不上会依次降级三条通道（`pm install` → 临时放开安装校验重试 → 拉起电视安装器）。从 2.3.5 起下载前先多源并发测速选最快的源，大包（≥3MB 且支持 Range）4 线程分片下载再拼接，镜像清单从 update.json 热更新。
 
 ![装软件](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.1.0-04-install.png)
 
@@ -82,14 +82,21 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.4.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.4.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.3.4.apk`](releases/latest/download/YC-TV-2.3.4.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.5.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.5.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.3.5.apk`](releases/latest/download/YC-TV-2.3.5.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
-- 宣传片：[2.2.11-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.11-intro.mp4)（1080×1920，39 秒，带中文解说和 BGM，可直接发抖音）
+- 宣传片：[2.3.5-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.3.5-intro.mp4)（1080×1920，63 秒，三套可安装桌面 + 主要功能，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.5**（versionCode 79）
+
+- 云端软件下载提速：多源并发测速，直连 GitHub 和每个镜像同时只请求文件前 64KB，谁先返回数据就走谁，不通的源直接跳过，不再按顺序逐条等超时。
+- 多线程分片下载：文件 ≥3MB 且服务器支持 Range 时自动 4 条连接同时下不同分片再拼成完整文件，速度低于 120KB/s 放弃该源；服务器不支持分片（返回 200）时自动改回单路重试。
+- 镜像清单热更新：镜像地址不再写死，update.json 新增 `mirrors` 数组，App 每次检查更新都会读取并记住；以后哪家镜像不可用，改 update.json 即生效，不用再发版。
+- 运行日志写明下载走哪条路：测速结果、哪家不通、是否 4 线程分片。
 
 **2.3.4**（versionCode 78）
 
@@ -100,6 +107,7 @@
 **2.3.3**（versionCode 77）
 
 - 首页运行日志卡右下角加上「♪ 抖音：YC-TV桌面工具」水印，后面一颗状态灯跟着连接状态走：已连接变绿、连接中变橙、未连接是灰点（断线、主动断开都会同步熄灭）。
+
 **2.3.2**（versionCode 76）
 
 - 「云端软件安装」卡右上角新增「刷新」和查询状态：`查询中…` / `HH:mm 已更新` / `N 个没查到`，跟「安装 TV 桌面」页的「刷新」一个用法。

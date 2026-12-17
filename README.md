@@ -25,13 +25,15 @@
 
 **连接由你点，不偷偷连**：从 2.2.5 起，关掉程序再打开不会自己连电视了。上次连过的 IP 会留在输入框里，你点一下「连接」才建链。从后台切回来也不自己敲电视；电视中途把连接掐了，日志只写一行「电视把连接掐了，点「连接」重新连」，状态复位成未连接，等你自己点。
 
+**状态检查**（2.3.0）：连上电视自动体检一遍，首页连接卡下面四行给结论——ADB 通道（Android 版本、root / 免 root）、桌面归属（已接管 / 原厂桌面 / 多个桌面未选定）、桌面版本（装了哪套、版本号）、临时文件（`/data/local/tmp` 能不能写、有没有遗留安装包）。有问题的行变色并带动作按钮：「重连」「去桌面」「清理」。
+
 **清理预装**：按机型列出这台电视上真实存在的项，勾哪个禁哪个；匹配不到机型就按包名语义判断（广告、统计、商店推荐各自特征很稳），任何品牌的 Android TV 都能扫。
 
 ![清理预装](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.1.0-03-clean.png)
 
 **装 TV 桌面**：内置三套桌面，也能装 Aerial / HaloTV 并设为主屏；「桌面管理」随时看当前桌面和守护状态。
 
-**装软件到电视**：本地选手机里的 `.apk` 直接推给电视装；云端应用库从公开仓库拉最新版，进页面就自动列出每个应用的最新版本和大小，点「安装」直接下载装机。
+**装软件到电视**：本地选手机里的 `.apk` 直接推给电视装；云端应用库从公开仓库拉最新版，进页面就自动列出每个应用的最新版本和大小，点「安装」直接下载装机。从 2.3.0 起大包走多路并行推送，装不上会依次降级三条通道（`pm install` → 临时放开安装校验重试 → 拉起电视安装器）。
 
 ![装软件](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.1.0-04-install.png)
 
@@ -80,14 +82,25 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.2.11.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.2.11.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
-- GitHub：[`YC-TV-2.2.11.apk`](releases/latest/download/YC-TV-2.2.11.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.0.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.0.apk.zip)，下载后把后缀改回 `.apk` 即可安装（腾讯云 COS 默认域名不允许直接对外分发 apk，所以套了层 `.zip` 后缀，内容就是 apk）
+- GitHub：[`YC-TV-2.3.0.apk`](releases/latest/download/YC-TV-2.3.0.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.2.11-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.2.11-intro.mp4)（1080×1920，39 秒，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.0**（versionCode 74）
+
+- 首页连接卡下新增「状态检查」卡：连上电视自动跑一遍，四行给结论，有问题带动作按钮。
+  - ADB 通道：正常 · Android 版本 · root / 免 root
+  - 桌面归属：已接管 / 原厂桌面 / 多个桌面未选定（动作：去桌面）
+  - 桌面版本：装了哪套桌面、版本号
+  - 临时文件：`/data/local/tmp` 可不可写、有没有遗留安装包（动作：清理，只清 `yc-*`、`cleantv-*` 等我们留下的文件）
+- 安装 APK 三条通道依次降级：`pm install` → 临时放开安装校验重试（`verifier_verify_adb_installs` / `install_non_market_apps`，装完/失败都还原原值）→ Android 7 以下拉起系统安装器，电视上点「继续安装」。
+- 大包推送支持多路并行分片：≥2MB 2 路、≥8MB 3 路，推完在电视上拼回并核对字节数；并行没走通自动退回单路重试。模拟器实测 7.4MB 的包 2 路并行 1.7 秒推完（约 4.5 MB/s），12MB 单路 3.4 MB/s → 3 路 5.7 MB/s。
+- 掉线或断开连接后，状态检查自动复位为「连上电视后自动检查」。
 
 **2.2.11**（versionCode 73）
 

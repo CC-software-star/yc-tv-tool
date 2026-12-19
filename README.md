@@ -82,14 +82,20 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.11.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.11.apk.zip)，下载后先解压，再安装里面的 APK（腾讯云 COS 默认域名不允许直接对外分发 apk，所以下载包是 `.apk.zip` 压缩包）
-- GitHub：[`YC-TV-2.3.11.apk`](releases/latest/download/YC-TV-2.3.11.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.13.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.13.apk.zip)，下载后先解压，再安装里面的 APK（腾讯云 COS 默认域名不允许直接对外分发 apk，所以下载包是 `.apk.zip` 压缩包）
+- GitHub：[`YC-TV-2.3.13.apk`](releases/latest/download/YC-TV-2.3.13.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.3.5-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.3.5-intro.mp4)（1080×1920，63 秒，三套可安装桌面 + 主要功能，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.13**（versionCode 87）
+
+- HaloTV 下载改为实时解析官网下载页，自动获取最新版本与标准版/守护版/轻量版直链。
+- 官网源加入多源竞速和失败换源；版本更新后自动刷新本地安装包缓存。
+- 保留安卓 7.1.2 老盒子 ADB 累加和校验修复。
 
 **2.3.11**（versionCode 85）
 

@@ -82,14 +82,20 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.14.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.14.apk.zip)，下载后先解压，再安装里面的 APK（腾讯云 COS 默认域名不允许直接对外分发 apk，所以下载包是 `.apk.zip` 压缩包）
-- GitHub：[`YC-TV-2.3.14.apk`](releases/latest/download/YC-TV-2.3.14.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.15.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.15.apk.zip)，下载后先解压，再安装里面的 APK（腾讯云 COS 默认域名不允许直接对外分发 apk，所以下载包是 `.apk.zip` 压缩包）
+- GitHub：[`YC-TV-2.3.15.apk`](releases/latest/download/YC-TV-2.3.15.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.3.5-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.3.5-intro.mp4)（1080×1920，63 秒，三套可安装桌面 + 主要功能，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.15**（versionCode 89）
+
+- 云端应用库新增 CatTV TV，自动选择电视发布线、最高构建号和匹配 ABI 的安装包。
+- 发布前核验 MyDouyin、HGTV、HaloTV、Aerial 云端源；HaloTV 实时版本同步到备用下载链与缓存。
+- GitHub 网页兜底改为读取展开资产列表，降低限流或资产懒加载时找不到 APK 的概率。
 
 **2.3.14**（versionCode 88）
 

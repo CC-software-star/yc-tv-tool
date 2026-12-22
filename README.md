@@ -82,14 +82,22 @@
 
 ## 下载
 
-- 国内直链（推荐）：[`YC-TV-2.3.17.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.17.apk.zip)，下载后先解压，再安装里面的 APK（腾讯云 COS 默认域名不允许直接对外分发 apk，所以下载包是 `.apk.zip` 压缩包）
-- GitHub：[`YC-TV-2.3.17.apk`](releases/latest/download/YC-TV-2.3.17.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
+- 国内直链（推荐）：[`YC-TV-2.3.18.apk.zip`](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/YC-TV-2.3.18.apk.zip)，下载后先解压，再安装里面的 APK（腾讯云 COS 默认域名不允许直接对外分发 apk，所以下载包是 `.apk.zip` 压缩包）
+- GitHub：[`YC-TV-2.3.18.apk`](releases/latest/download/YC-TV-2.3.18.apk) ｜ [发布页](https://github.com/CC-software-star/yc-tv-tool/releases)
 - 更新清单：`update.json`，与安装包同目录；App 内置了地址，点日志卡右上角的版本胶囊即可检查更新
 - 宣传片：[2.3.5-intro.mp4](https://cc-tvtool-1309343622.cos.ap-guangzhou.myqcloud.com/yctv/promo/2.3.5-intro.mp4)（1080×1920，63 秒，三套可安装桌面 + 主要功能，带中文解说和 BGM，可直接发抖音）
 
 检查更新不弹窗，全过程写在运行日志里：先试 COS 主源，不通会自动换 GitHub 兜底，每换一次都留一行记录。
 
 ## 变更记录
+
+**2.3.18**（versionCode 92）
+
+- 安装桌面新增 AC+ TV（`alienwaregf/AC-Plus-TV`，实时跟 GitHub Release）：标准版接管桌面，NoHome 守护版同包名不占 HOME 入口。
+- 桌面按钮改为每行两个，2×2 排列；AC+ TV 只有标准/守护两个变体。
+- 应用名识别与卸载清理白名单加入 `com.acplus.tv`。
+- 官网 `/dl/` 是旧构建（小 6.8 MB 且返回 html），只走 GitHub Release 与镜像。
+- 发布前核验 MyDouyin 0.4.11、HGTV 1.4.2.9、CatTV TV v239、HaloTV 5.2、Aerial 2.34、AC+ TV v26.12221737，直链与镜像哈希全部一致。
 
 **2.3.17**（versionCode 91）
 
